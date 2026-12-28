@@ -1,0 +1,83 @@
+---
+topic: Agent workspaces for BMad projects
+sources: mixed
+created: 2026-12-25T04:24
+---
+
+- (decision) Questions Q1-Q5 set by the lead from the user's requested research stage; the plan was not separately approved before searching. Research ran inline, not in fresh contexts.
+- (claim) ref=[1] status=verified class=quantitative pub=2026-12 — 77 public BMad interfaces; 45 of the 55 older than 90 days had no push in 90 days; counts re-run from saved API data.
+- (claim) ref=[4] status=verified class=versions pub=2026-12 — bmad-loop: deterministic control loop, six CLIs, experimental v7 ticket-tree mode; read from raw README, matches PR 946.
+- (claim) ref=[5] status=unverified class=versions pub=2026-12 — BMAD Board for Nimbalyst supports v7 and starts agents from cards; README only.
+- (claim) ref=[6] status=unverified class=versions pub=2026-12 — BMAD Orca UI supports v7; README only.
+- (claim) ref=[9] status=verified class=quantitative pub=2026-12 — Orca 211,400 stars, MIT; API figure consistent with [15].
+- (claim) ref=[12] status=verified class=versions pub=2026-12 — Claude Code mods draw panes and can hold or answer tool calls; official docs.
+- (claim) ref=[13] status=unverified class=versions pub=2026-12 — Kiro workflows are customizable recipes with approvals; vendor docs only.
+- (claim) ref=[17] status=verified class=regulatory pub=2026-12 — Claude login and credential terms; policy page read directly, matches independent summary dated 2026-12-14.
+- (claim) ref=[18] status=unverified class=versions pub=2026-12 — Codex app-server is the documented embedding interface; third-party ChatGPT login not confirmed.
+- (claim) ref=[20] status=verified class=regulatory pub=2026-12 — BMad may not appear in a product name; policy file read directly.
+- (claim) ref=[21] status=verified class=versions pub=2026-12 — tickets.py emits JSON; command help run locally on 7.3.0.
+- (claim) ref=[22] status=verified class=versions pub=2026-12 — proof table is written by the building agent; installed skill files read.
+- (claim) ref=[24] status=verified class=empirical pub=2026-11 — spec-driven practice findings; figures checked in the paper's text.
+- (claim) ref=[25] status=verified class=benchmarks pub=2026-12 — best pass@1 49.78%; checked in the paper's abstract.
+- (claim) ref=[26] status=unverified class=sentiment pub=2026-09 — resume cost and concurrent-run ownership; one reporter.
+- (claim) ref=[1] status=unverified class=quantitative pub=2026-12 — 77 public BMad interfaces; 45 of the 55 older than 90 days had no push in 90 days. Computed once from GitHub API data; the list was picked by hand.
+- (event) Closed. The bmad-review polish pass and fresh-context verifier were not run.
+- (claim) ref=[27] status=verified class=versions pub=2026-12 — BMad 7.3.0 tickets.py does not report reworded requirements but does report added and removed IDs; see change-detection-test.md.
+- (decision) Deepen approved by the user on a decision card, 2026-12-25T05:42Z: questions 6-10 plus two hands-on trials. Standard preset, normal validation. Three fresh-context researchers, then fresh-context verifiers.
+- (claim by verifier) ref=[28] status=verified class=structural pub=2026-12 — 8090 covers PMs, designers, engineers and QA; optional drift comments on blueprints; no work-order or test flag found; $200 per full seat per month.
+- (claim by verifier) ref=[29] status=verified class=pricing pub=2026-09 — 8090 self-serve price $200 per user per month, second publisher.
+- (claim by verifier) ref=[33] status=verified class=structural pub=2026-06 — Linear Agent writes code with Claude Code and Codex in cloud sessions.
+- (claim by verifier) ref=[34] status=verified class=versions pub=2026-12 — Linear documents hold specs, with automations on content change.
+- (claim by verifier) ref=[35] status=verified class=pricing — Aha! Builder $59, $99, $149 per user per month billed annually.
+- (claim by verifier) ref=[36] status=verified class=structural — BrainGrid requirement IDs, epics and pull request checks; vendor sources only.
+- (claim by verifier) ref=[37] status=unverified class=structural — Nimbalyst task links and per-session file lists; marketing page.
+- (claim by verifier) ref=[39] status=verified class=structural — Jama suspect links from chosen fields, cleared by a person.
+- (claim by verifier) ref=[40] status=verified class=structural — Doorstop fingerprint check and clear command.
+- (claim by verifier) ref=[41] status=verified class=versions pub=2026-09 — Kiro updates tasks on Sync Files; no automatic stale-spec detection found to 2026-12-24.
+- (claim by verifier) ref=[42] status=verified class=structural — Spec Kit converge appends tasks only.
+- (claim by verifier) ref=[43] status=verified class=versions pub=2026-03 — sync extension edits approved specs, not code; last commit 2026-03-02.
+- (claim by verifier) ref=[49] status=verified class=structural — Mintlify comments are never committed.
+- (claim by verifier) ref=[50] status=verified class=structural — TinaCMS saves to a branch and opens a pull request.
+- (claim by verifier) ref=[53] status=verified class=quantitative pub=2026-11 — Atlassian more than 350,000 customers; company figure.
+- (claim by verifier) ref=[54] status=verified class=quantitative pub=2025-10 — about 5% higher Jira seat expansion rate; company cohort, no size.
+- (claim by verifier) ref=[55] status=verified class=quantitative pub=2026-08 — weekly issue creation in thousands, agents 2,435 and people and integrations 2,481.
+- (claim by verifier) ref=[56] status=verified class=sentiment pub=2026-03 — Linear CEO statement.
+- (claim by verifier) ref=[57] status=verified class=quantitative pub=2025-07 — Jira 46.4%, Markdown 34.8%, Linear 3.7%, 30,065 responses.
+- (claim) ref=[30] status=unverified class=pricing — Entalpa free, $9 and $49 plans; read by the lead on the vendor page.
+- (claim) ref=[31] status=unverified class=structural — Entalpa marks requirements suspect when a story or answer changes and suggests keep, rewrite or drop; found by a checker, read by the lead, vendor pages only.
+- (claim) ref=[32] status=unverified class=structural — Entalpa requirement IDs, states and named answers; vendor pages only.
+- (claim) ref=[38] status=verified class=structural pub=2026-12 — bmad-orca-ui v7 reader run on a sample; no requirement links, PRD or change flag; proof table returned.
+- (claim) ref=[44] status=verified class=structural pub=2026-12 — BMad replan starts from a reported change; installed file read.
+- (claim) ref=[45] status=verified class=structural pub=2026-12 — VibeLoom v0.3 engine run; 143 tests passed; flags rewording and harmless wording alike; reads no BMad artifacts.
+- (claim) ref=[46] status=unverified class=empirical pub=2016-05 — 14 interviews; motivation and information overload; read by one researcher.
+- (claim) ref=[47] status=verified class=structural pub=2026-12 — BMad ticket fields; installed file read.
+- (claim) ref=[48] status=unverified class=structural — GitBook two-way sync; paraphrased extract only.
+- (claim) ref=[51] status=unverified class=structural — CloudCannon one editor per file; one researcher.
+- (claim) ref=[52] status=unverified class=structural — Nimbalyst shared documents in a browser; vendor docs.
+- (claim) ref=[58] status=unverified class=sentiment — repository-native pilot account; one source, no measurements.
+- (claim) ref=[59] status=verified class=structural pub=2026-12 — BMad publication setting does not apply to the repository store; installed file read.
+- (event) Overturned during checking and left out of the report: Augment Intent propagating requirement changes (now a separate open-source product; no such statement in its docs), and 8090 price being unpublished.
+- (claim by verifier) ref=[30] status=verified class=pricing — Entalpa free, $9 and $49 plans.
+- (claim by verifier) ref=[31] status=verified class=structural — Entalpa flags requirements after a story or answer change; suggestions need acceptance; vendor docs only.
+- (claim by verifier) ref=[32] status=verified class=structural — Entalpa requirement IDs, states and named answers; vendor docs only.
+- (claim by verifier) ref=[46] status=verified class=empirical pub=2016-05 — 14 interviews at one safety-critical company; motivation first, information overload second.
+- (claim by verifier) ref=[51] status=verified class=structural — CloudCannon one editor per file.
+- (claim by verifier) ref=[52] status=verified class=structural — Nimbalyst browser editing and comments through its own sync service.
+- (claim by verifier) ref=[60] status=verified class=structural — Entalpa stores code locations and test names an agent links over MCP; no run output found.
+- (claim by verifier) ref=[61] status=verified class=structural — Entalpa names solo founders, small teams and product people as users.
+- (claim by verifier) ref=[62] status=verified class=structural — GitBook live edits cannot be unlocked on synced sections.
+- (event) Deepen closed 2026-12-25. Two claim checkers, one final spot-check; its corrections applied. Structure and prose lenses run inline by the lead; conclusions moved ahead of the evidence.
+- (decision) Two questions added after the first findings (2026-12-25). Q11 company standing. Q12 shared team development environments.
+- (claim by verifier) ref=[63] status=verified class=structural — SignalsAI shared workspace; decisions with owners; dependent documents updated; vendor docs only.
+- (claim by verifier) ref=[64] status=verified class=structural — A changed decision updates PRD, spec and test cases; vendor page only. 4,300 daily users is an unconfirmed vendor claim.
+- (claim by verifier) ref=[65] status=unverified class=structural — SignalsAI chain names stories; its docs mention only tasks.
+- (claim by verifier) ref=[66] status=verified class=structural pub=2026-11 — Cursor Projects multiplayer beta.
+- (claim by verifier) ref=[67] status=verified class=structural — Shared Projects need a team account and run on cloud agents, with local agents for testing.
+- (claim by verifier) ref=[68] status=verified class=structural — Chorus change requests and optional story maps and goals.
+- (claim by verifier) ref=[69] status=verified class=pricing — Chorus $49 per seat per month, open to a few teams.
+- (claim by verifier) ref=[70] status=verified class=pricing — Nimbalyst Teams free in beta, paid after launch.
+- (claim by verifier) ref=[73] status=verified class=empirical pub=2026-08 — SpaceX completed its $60 billion purchase of Cursor.
+- (claim by verifier) ref=[75] status=verified class=empirical pub=2026-06 — 8090 raised a $135M Series A led by Salesforce.
+- (claim by verifier) ref=[76] status=verified class=empirical — Dealroom lists $540M valuation and 53 employees for 8090.
+- (claim by verifier) ref=[80] status=verified class=structural — 8090 now leads with modernization for large organizations.
+- (event) Q11 and Q12 added; one separate checker. VibeLoom reclassified as a design.
