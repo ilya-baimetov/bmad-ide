@@ -1,0 +1,94 @@
+---
+title: "Team Workbench (working title)"
+template: prd
+version: 1.5.0
+status: draft
+created: "2026-12-28"
+updated: "2026-12-28"
+sources:
+  - ../../research-bmad-agent-workspace/research-bmad-agent-workspace.md
+  - ../../brainstorm-bmad-agent-workspace/ideas.md
+  - ../../forge-team-workbench-a/forge-team-workbench-a.md
+  - ../../forge-team-workbench-b/forge-team-workbench-b.md
+---
+
+# Team Workbench (working title)
+
+## Table of Contents
+
+## Problem and users
+
+*For the people and agents who design, build and test this product. It builds on the [research](../../research-bmad-agent-workspace/research-bmad-agent-workspace.md) and on earlier planning sessions, whose records are kept outside this repository.*
+
+**Problem.** People who build with BMad must remind their agent to use it and set up its files by hand. Even then, they cannot tell whether the agent really used BMad's skills and personas. In a terminal or a chat app they also lose the overview. Documents and work items sit in folders, and nothing warns them when an earlier document has changed. BMad's own check reports an added or removed requirement, but [not a reworded one](../../research-bmad-agent-workspace/change-detection-test.md).
+
+**What hurts most.** The first problem: nobody can trust that BMad is really being used. In this project, skipped BMad steps forced a redo of the planning from the PRD onward.
+
+**Who has it.** First, a builder PM or dev lead who tries the product alone. They may be new to BMad, or may have dropped it because it took too much effort to keep track. Later, their whole team: product managers, developers, designers and analysts.
+
+**What this is.** An independent, open-source workbench that runs the whole BMad workflow. It shows the project as a map of documents and outcomes, not as a list of chats.
+
+**Who it is not for.** People who do not want a full process, for example for a quick script. Companies that need access control.
+
+## OKRs
+<!-- open -->
+
+## Scope and non-goals
+<!-- open -->
+
+## Invariants
+<!-- open -->
+
+## Shared nouns and seams
+<!-- open -->
+
+## Journeys
+
+Epic numbers follow the provisional list in the Epic map.
+
+**UJ-1: From an idea to a finished epic.** Ilya, a builder PM.
+
+| Step | What happens | Epic |
+|---|---|---|
+| 1 | Opens the app in place of plain Claude. The app takes care of BMad | 2 |
+| 2 | Sees the stages of the project, with the documents, work items and progress of each, and one next step | 1 |
+| 3 | Starts the next step with one click. The right persona opens in their own Claude or Codex with the documents loaded, and the app shows which BMad skill ran | 2 |
+| 4 | Works through every phase this way, from brainstorming to code, and can switch to another role. Each document shows what fed it, what it fed and whether a person approved it | 1, 2, 9 |
+| 5 | Edits or comments in a document. The persona rereads it and reacts | 3 |
+| 6 | Changes something upstream. The app marks what is affected and shows a plan, and rewrites nothing before approval. An approved change that turns out wrong can be taken back | 4, 8, 10 |
+| 7 | Starts a build. Agents stop after each story until the pattern is set, then run the rest of the epic. Every epic shows its spec, its agent and its test results | 5, 6 |
+| 8 | Checks the results against the epic's "Done when" list, tries the result and confirms that the epic is finished | 7 |
+| 9 | Brings the team. Each person works on a different part and sees the whole project | 13 |
+
+The journeys of a newcomer (11, 12) and of a teammate (13) are written when those epics come up.
+
+## Capabilities Matrix
+<!-- open -->
+
+## Epic map
+<!-- open -->
+
+Provisional. Confirmed when this section settles, and the numbers are not final ids.
+
+1. **Project map:** the stages, what each one produced, how far it is, and one next step.
+2. **Persona conversations:** one click opens the responsible persona in the person's own Claude or Codex, and the person changes a document by talking to it. The app starts the right BMad skill and shows what ran, with its time and tokens.
+3. **Hand editing:** the person edits or comments in the document itself, and the persona rereads it and reacts.
+4. **Change marks:** a change upstream marks every document and story it may affect.
+5. **Epic overview:** every epic with its spec, the agent that runs it, and its test results.
+6. **Build runs:** the person starts a build that stops after each story, or runs the rest of the epic.
+7. **Epic sign-off:** the evidence beside the "Done when" list. The person tries the result and confirms. Moves into Epic overview if it turns out to be one story.
+8. **Repair plan:** a plan for the affected documents, which the person approves and walks through.
+9. **Approval:** whether a person reviewed and approved a document.
+10. **Rollback:** a way back to an earlier version.
+11. **Sample project:** a newcomer starts a small app from scratch.
+12. **Import a code base:** a newcomer starts from existing code.
+13. **Team:** several people work on different parts and see the whole project. Still needs one concrete thing a person would see working.
+
+Saved for these epics:
+
+- Project map: a view suited to each artifact type.
+- Approval: a spec review that warns about specific numbers.
+- Epic overview: requirement IDs that can be followed to the code.
+
+## Deferred decisions and risks
+<!-- open -->
