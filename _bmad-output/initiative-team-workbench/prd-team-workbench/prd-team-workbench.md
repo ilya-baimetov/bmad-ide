@@ -4,7 +4,7 @@ template: prd
 version: 1.5.0
 status: draft
 created: "2026-12-28"
-updated: "2026-12-28"
+updated: "2026-12-29"
 sources:
   - ../../research-bmad-agent-workspace/research-bmad-agent-workspace.md
   - ../../brainstorm-bmad-agent-workspace/ideas.md
@@ -34,7 +34,32 @@ sources:
 <!-- open -->
 
 ## Scope and non-goals
-<!-- open -->
+
+**In the first release, in this order**
+
+1. Project map (1) and Persona conversations (2). After these two, work moves into the app.
+2. Epic sign-off (7), Change marks (4) and Epic overview (5), built inside the app.
+
+It is a desktop app for the Mac. It works with Claude and with Codex, each on the person's own plan.
+
+**Later, and what brings each one in**
+
+| What | Comes in when |
+|---|---|
+| Hand editing (3) | The first release has passed |
+| Build runs (6) | Building story by story in a conversation is too slow |
+| Repair plan (8), with Rollback (10) | People trust the change marks |
+| Approval (9), Team (13) | A second person joins |
+| Sample project (11), Import a code base (12) | Someone other than Ilya wants to try it |
+| Other methods | A second method has a working engine |
+| A browser version, also for Linux and Windows | Someone who wants it does not use a Mac |
+| A server of its own | Teamwork or the browser version cannot work without one |
+| API keys | Someone wants to use another model, such as Qwen or DeepSeek |
+
+**Never**
+
+- A replacement for a company's Jira or Linear, or a copy kept in step with it.
+- Just a code editor. Editing code in the app is the request to expect first, and to turn down.
 
 ## Invariants
 <!-- open -->
