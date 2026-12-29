@@ -31,7 +31,21 @@ sources:
 **Who it is not for.** People who do not want a full process, for example for a quick script. Companies that need access control.
 
 ## OKRs
-<!-- open -->
+
+**Objective:** Ilya builds with BMad in the app and has no reason to go back. Ilya alone judges it.
+
+| ID | Measure | Today | Passable | Good | Excellent | How it is measured and when | Epics |
+|---|---|---|---|---|---|---|---|
+| OKR-1 **Stays in the app** | Epics finished without going back to plain Claude or Codex | 0 | All three: Epic sign-off, Change marks, Epic overview | Also the next project, from idea to its first finished epic | A team finishes an epic in it | Every return is written down when it happens, with the reason. Read at each epic's sign-off | 1, 2, 7 |
+| OKR-2 **No reminders** | Times Ilya has to tell the agent to use BMad, per epic | At least 3 in the first 73 minutes of this project | 2 at most | 0 | 0 in a whole project | Counted from the saved conversations in each epic's retrospective | 2 |
+
+**Counter-metrics**
+
+- **BMad steps skipped**, counted at sign-off. Keeps OKR-2 honest, because reminders also drop when nobody checks.
+- **Epics reopened after sign-off.** Keeps OKR-1 honest, because an epic can be called finished too early.
+- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves.
+
+**What counts as going back:** any BMad work done in plain Claude or Codex. Repairing the app from outside when it does not start is written down, but does not count.
 
 ## Scope and non-goals
 
