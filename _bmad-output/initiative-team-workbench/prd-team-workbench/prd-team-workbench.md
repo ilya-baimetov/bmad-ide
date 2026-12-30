@@ -4,7 +4,7 @@ template: prd
 version: 1.5.0
 status: draft
 created: "2026-12-28"
-updated: "2026-12-29"
+updated: "2026-12-30"
 sources:
   - ../../research-bmad-agent-workspace/research-bmad-agent-workspace.md
   - ../../brainstorm-bmad-agent-workspace/ideas.md
@@ -76,7 +76,16 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 - Just a code editor. Editing code in the app is the request to expect first, and to turn down.
 
 ## Invariants
-<!-- open -->
+
+- **INV-1 — Approval first:** IF a change may affect another document or a finished story, THEN the app shall mark it and leave it unchanged until a person approves.
+- **INV-2 — Every change kept:** The app shall keep every change to a document in git.
+- **INV-3 — Git stays invisible:** The app shall not require a person to know or use git.
+- **INV-4 — Hand edits count:** IF a person edits a document by hand, inside or outside the app, THEN the app shall notice the edit and pass it on to the responsible persona.
+- **INV-5 — One persona writes:** IF a role is not responsible for a document, THEN the app shall let that role suggest a change and not make it.
+- **INV-6 — Map first:** The app shall open every project on the project map.
+- **INV-7 — Own tools:** The app shall run every conversation in the person's own installed tool.
+- **INV-8 — Honest about BMad:** [ASSUMPTION] IF the app cannot tell which BMad skill ran, or none ran, THEN the app shall say so.
+- **INV-9 — Plain files:** [ASSUMPTION] The app shall keep every document and work item as an ordinary file in the project folder.
 
 ## Shared nouns and seams
 <!-- open -->
@@ -126,6 +135,7 @@ Provisional. Confirmed when this section settles, and the numbers are not final 
 Saved for these epics:
 
 - Project map: a view suited to each artifact type.
+- Project map: the app works out from the files when a stage is done.
 - Approval: a spec review that warns about specific numbers.
 - Epic overview: requirement IDs that can be followed to the code.
 
