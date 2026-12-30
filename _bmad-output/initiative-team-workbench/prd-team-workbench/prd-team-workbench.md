@@ -84,11 +84,64 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 - **INV-5 — One persona writes:** IF a role is not responsible for a document, THEN the app shall let that role suggest a change and not make it.
 - **INV-6 — Map first:** The app shall open every project on the project map.
 - **INV-7 — Own tools:** The app shall run every conversation in the person's own installed tool.
-- **INV-8 — Honest about BMad:** [ASSUMPTION] IF the app cannot tell which BMad skill ran, or none ran, THEN the app shall say so.
-- **INV-9 — Plain files:** [ASSUMPTION] The app shall keep every document and work item as an ordinary file in the project folder.
+- **INV-8 — Honest about BMad:** IF the app cannot tell which BMad skill ran, or none ran, THEN the app shall say so.
+- **INV-9 — Plain files:** The app shall keep every document and work item as an ordinary file in the project folder.
 
 ## Shared nouns and seams
-<!-- open -->
+
+| Noun | What it is | States | Where its record lives |
+|---|---|---|---|
+| Project | One folder that BMad works in | | The folder |
+| Stage | A phase of BMad's workflow. Analyze and Plan run once for the project, then each epic is planned, built and checked | Not started, in progress, done | Worked out from the files |
+| Document | Anything a stage produces for people to read, such as a PRD or a design | Draft, final | Its file |
+| Epic | One capability a person can see working by itself | To refine, ready, in progress, done, dropped | BMad's ticket files |
+| Story | One piece of an epic that a person can check in one sitting | To refine, ready, in progress, built, done, blocked, dropped | BMad's ticket files |
+| Persona | A BMad role, such as John or Winston. One persona is responsible for each document | | BMad's skills |
+| Conversation | A chat with one persona about one document, epic, story or the project | Open, closed | Claude's or Codex's own history. The app keeps what it is about |
+| Skill run | One use of a BMad skill inside a conversation, with its time and tokens | Running, ended, unknown | The app |
+| Change mark | A note that a document or story may be out of date, and why | Open, settled | The app, in the project folder |
+| Next step | The one thing to do next | | Worked out by BMad, not stored |
+
+```mermaid
+erDiagram
+    direction LR
+    PROJECT ||--|{ STAGE : "goes through"
+    STAGE ||--o{ DOCUMENT : produces
+    STAGE ||--o{ EPIC : contains
+    EPIC ||--o{ STORY : "splits into"
+    PERSONA ||--o{ DOCUMENT : "is responsible for"
+    DOCUMENT ||--o{ CONVERSATION : "is discussed in"
+    EPIC ||--o{ CONVERSATION : "is discussed in"
+    STORY ||--o{ CONVERSATION : "is discussed in"
+    PERSONA ||--o{ CONVERSATION : holds
+    CONVERSATION ||--o{ "SKILL RUN" : contains
+    DOCUMENT ||--o{ "CHANGE MARK" : "may carry"
+    STORY ||--o{ "CHANGE MARK" : "may carry"
+    DOCUMENT }o--o{ DOCUMENT : feeds
+```
+
+*How the nouns relate.*
+
+**Seams**
+
+| Outside system | What crosses | Who owns the other side |
+|---|---|---|
+| BMad | Its skills, stages, work items and next step. The app reads them and starts skills | The BMad project |
+| Claude Code and Codex | The app starts a conversation and gets back what ran, the time and the tokens | Anthropic and OpenAI. The person owns the account |
+| Git | Every change to a document. GitHub is optional | The person |
+
+```mermaid
+flowchart LR
+    P([Person]) <-->|reads, edits, approves| A[The app]
+    A -->|starts a persona with a BMad skill| C[Claude Code or Codex]
+    C -->|which skill ran, time, tokens| A
+    B[BMad: skills, templates, ticket script] -->|stages, work items, next step| A
+    C -->|follows| B
+    C -->|writes documents and code| F[(Project folder in git)]
+    F <-->|documents, marks, history| A
+```
+
+*What moves between the app and the systems around it.*
 
 ## Journeys
 
