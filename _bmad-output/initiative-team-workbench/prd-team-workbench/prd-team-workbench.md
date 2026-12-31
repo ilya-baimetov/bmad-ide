@@ -2,7 +2,7 @@
 title: "Team Workbench (working title)"
 template: prd
 version: 1.5.0
-status: draft
+status: final
 created: "2026-12-28"
 updated: "2026-12-31"
 sources:
@@ -53,9 +53,9 @@ sources:
 
 - **BMad steps skipped**, counted at sign-off against the steps BMad expects for the epic. An unknown skill run counts as unknown, not as done. Keeps OKR-2 honest, because reminders also drop when nobody checks.
 - **Epics reopened after sign-off.** Keeps OKR-1 honest, because an epic can be called finished too early.
-- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves. E01 and E02, built outside the app, are the baseline. [ASSUMPTION: the baseline is a proposal.]
+- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves. E01 and E02, built outside the app, are the baseline.
 
-[ASSUMPTION] **When an epic fails:** if Ilya goes back to plain Claude or Codex during one of the three epics, the next epic counts in its place.
+**When an epic fails:** if Ilya goes back to plain Claude or Codex during one of the three epics, the next epic counts in its place.
 
 **What counts as going back:** any BMad work done in plain Claude or Codex. Repairing the app from outside when it does not start is written down, but does not count.
 
@@ -90,10 +90,10 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 
 ## Invariants
 
-[ASSUMPTION] Each rule binds an epic from the start, except that INV-1 and INV-4 hold from E04, which brings the marks.
+Each rule binds an epic from the start, except that INV-1 and INV-4 hold from E04, which brings the marks.
 
 - **INV-1 — Approval first:** IF a change may affect another document or a finished story, THEN the app shall mark the affected document or story and leave it unchanged until a person approves.
-- **INV-2 — Every change kept:** The app shall keep every change to a document in git. [ASSUMPTION] Files that a person keeps out of git on purpose are the exception.
+- **INV-2 — Every change kept:** The app shall keep every change to a document in git. Files that a person keeps out of git on purpose are the exception.
 - **INV-3 — Git stays invisible:** The app shall not require a person to know or use git.
 - **INV-4 — Hand edits count:** IF a person edits a document by hand, inside or outside the app, THEN the app shall notice the edit and pass it on to the responsible persona.
 - **INV-5 — One persona writes:** IF a role is not responsible for a document, THEN the app shall let that role suggest a change and not make it.
@@ -111,7 +111,7 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 | Document | Anything a stage produces for people to read, such as a PRD or a design | Draft, final | Its file |
 | Epic | One capability a person can see working by itself | To refine, ready, in progress, done, dropped | BMad's ticket files |
 | Story | One piece of an epic that a person can check in one sitting | To refine, ready, in progress, built, done, blocked, dropped | BMad's ticket files |
-| Persona | A BMad role, such as John or Winston. One persona is responsible for each document. [ASSUMPTION] Mary, the analyst, is responsible for documents that BMad gives to nobody, such as research and brainstorms | | BMad's skills |
+| Persona | A BMad role, such as John or Winston. One persona is responsible for each document. Mary, the analyst, is responsible for documents that BMad gives to nobody, such as research and brainstorms | | BMad's skills |
 | Conversation | A chat with one persona about one document, epic, story or the project | Open, closed | Claude's or Codex's own history. The app keeps what it is about |
 | Skill run | One use of a BMad skill inside a conversation, with its time and tokens | Running, ended, unknown | The app |
 | Change mark | A note that a document or story may be out of date, and why | Open, settled | The app, in the project folder |
@@ -214,7 +214,7 @@ Saved for this epic:
 ### E02: Persona conversations
 
 - **Owns** CAP-2. Opens the right persona in the person's own Claude or Codex, with the documents loaded. The person changes a document, or builds a story with the developer persona, by talking to it.
-- **Check:** One click on the next step opens the right persona, and the app names the BMad skill that ran. [ASSUMPTION] In Codex it may say that it cannot tell, if the spike shows that it cannot be known.
+- **Check:** One click on the next step opens the right persona, and the app names the BMad skill that ran. In Codex it may say that it cannot tell, if the spike shows that it cannot be known.
 - **Moves** OKR-1, OKR-2. **Needs** E01.
 
 Saved for this epic:
@@ -240,7 +240,7 @@ Saved for this epic:
 
 - **Owns** CAP-4. Marks every document and story that a change may affect, and says why.
 - **Check:** Ilya rewords one requirement, inside or outside the app. Everything it may affect is marked, and nothing else changes.
-- [ASSUMPTION] **Also in this epic:** a person settles a mark as "still fine" or "needs work", and an edit made by hand reaches the responsible persona when its conversation next opens.
+- **Also in this epic:** a person settles a mark as "still fine" or "needs work", and an edit made by hand reaches the responsible persona when its conversation next opens.
 - **Moves** OKR-1. **Needs** E01, E02.
 
 Saved for this epic:
@@ -323,7 +323,7 @@ Saved for this epic:
 | OQ-6 | What is the product called? BMad's trademark policy does not allow "BMad" in the name | Ilya | Before the first public release |
 | OQ-7 | Which open-source licence does it get? | Ilya | Before the first public release |
 | OQ-8 | Do Anthropic's and OpenAI's terms allow others to use an app that runs their tools? | Ilya, with the architecture | Before anyone else uses it |
-| OQ-9 | Can the app run a real persona in Claude and in Codex on the person's own plan, and name the skill that ran? [ASSUMPTION] If it fails in Claude, the plan stops there and is rethought | The spike, decided by Ilya | Before E01 is built |
+| OQ-9 | Can the app run a real persona in Claude and in Codex on the person's own plan, and name the skill that ran? If it fails in Claude, the plan stops there and is rethought | The spike, decided by Ilya | Before E01 is built |
 | OQ-10 | Before epics exist, does the app work out the next step from BMad's routing files, or ask BMad in a conversation? BMad's ticket script covers tickets only | The architecture | Before E01 is built |
 | OQ-11 | Does a final document count as approved by a person, and where is an approval kept? | E10 | When E10 is detailed |
 
