@@ -16,6 +16,16 @@ sources:
 
 ## Table of Contents
 
+- [Problem and users](#problem-and-users): what hurts, who has it, who it is not for
+- [OKRs](#okrs): one goal, two measures in three bands, and what keeps them honest
+- [Scope and non-goals](#scope-and-non-goals): the first release, what waits and for what, what never comes
+- [Invariants](#invariants): nine rules that every epic obeys
+- [Shared nouns and seams](#shared-nouns-and-seams): the words all epics share, and the systems outside
+- [Journeys](#journeys): from an idea to a finished epic
+- [Capabilities Matrix](#capabilities-matrix): which epic owns what
+- [Epic map](#epic-map): 13 epics, one check each, and the first one
+- [Deferred decisions and risks](#deferred-decisions-and-risks): what is open, who settles it and when
+
 ## Problem and users
 
 *For the people and agents who design, build and test this product. It builds on the [research](../../research-bmad-agent-workspace/research-bmad-agent-workspace.md) and on earlier planning sessions, whose records are kept outside this repository.*
@@ -36,14 +46,16 @@ sources:
 
 | ID | Measure | Today | Passable | Good | Excellent | How it is measured and when | Epics |
 |---|---|---|---|---|---|---|---|
-| OKR-1 **Stays in the app** | Epics finished without going back to plain Claude or Codex | 0 | All three: Epic sign-off, Change marks, Epic overview | Also the next project, from idea to its first finished epic | A team finishes an epic in it | Every return is written down when it happens, with the reason. Read at each epic's sign-off | E01 to E05 |
-| OKR-2 **No reminders** | Times Ilya has to tell the agent to use BMad, per epic | At least 3 in the first 73 minutes of this project | 2 at most | 0 | 0 in a whole project | Counted from the saved conversations in each epic's retrospective | E02 |
+| OKR-1 **Stays in the app** | Epics finished without going back to plain Claude or Codex | 0 | All three: Epic sign-off, Change marks, Epic overview | Also the next project, from idea to its first finished epic | A team finishes an epic in it | Every return is written down when it happens, with the reason. Read at each epic's sign-off | E01 to E05 for Passable. Later epics as in the Epic map |
+| OKR-2 **No reminders** | Times Ilya has to tell the agent to use BMad, per epic | At least 3 in the first 73 minutes of this project. Not yet counted per epic | 2 at most | 0 | 0 in a whole project | Counted from the saved conversations in each epic's retrospective | E02 |
 
 **Counter-metrics**
 
-- **BMad steps skipped**, counted at sign-off. Keeps OKR-2 honest, because reminders also drop when nobody checks.
+- **BMad steps skipped**, counted at sign-off against the steps BMad expects for the epic. An unknown skill run counts as unknown, not as done. Keeps OKR-2 honest, because reminders also drop when nobody checks.
 - **Epics reopened after sign-off.** Keeps OKR-1 honest, because an epic can be called finished too early.
-- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves.
+- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves. E01 and E02, built outside the app, are the baseline.
+
+[ASSUMPTION] **When an epic fails:** if Ilya goes back to plain Claude or Codex during one of the three epics, the next epic counts in its place.
 
 **What counts as going back:** any BMad work done in plain Claude or Codex. Repairing the app from outside when it does not start is written down, but does not count.
 
@@ -69,6 +81,7 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 | A browser version, also for Linux and Windows | Someone who wants it does not use a Mac |
 | A server of its own | Teamwork or the browser version cannot work without one |
 | API keys | Someone wants to use another model, such as Qwen or DeepSeek |
+| A third tool beside Claude and Codex, such as agy | Ilya asks for it after the first release |
 
 **Never**
 
@@ -77,8 +90,10 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 
 ## Invariants
 
-- **INV-1 — Approval first:** IF a change may affect another document or a finished story, THEN the app shall mark it and leave it unchanged until a person approves.
-- **INV-2 — Every change kept:** The app shall keep every change to a document in git.
+[ASSUMPTION] Each rule binds an epic from the start, except that INV-1 and INV-4 hold from E04, which brings the marks.
+
+- **INV-1 — Approval first:** IF a change may affect another document or a finished story, THEN the app shall mark the affected document or story and leave it unchanged until a person approves.
+- **INV-2 — Every change kept:** The app shall keep every change to a document in git. [ASSUMPTION] Files that a person keeps out of git on purpose are the exception.
 - **INV-3 — Git stays invisible:** The app shall not require a person to know or use git.
 - **INV-4 — Hand edits count:** IF a person edits a document by hand, inside or outside the app, THEN the app shall notice the edit and pass it on to the responsible persona.
 - **INV-5 — One persona writes:** IF a role is not responsible for a document, THEN the app shall let that role suggest a change and not make it.
@@ -92,11 +107,11 @@ It is a desktop app for the Mac. It works with Claude and with Codex, each on th
 | Noun | What it is | States | Where its record lives |
 |---|---|---|---|
 | Project | One folder that BMad works in | | The folder |
-| Stage | A phase of BMad's workflow. Analyze and Plan run once for the project, then each epic is planned, built and checked | Not started, in progress, done | Worked out from the files |
+| Stage | A phase of BMad's workflow. The project has Analyze and Plan, once. Each epic then has its own plan, implement and validate | Not started, in progress, done | Worked out from the files |
 | Document | Anything a stage produces for people to read, such as a PRD or a design | Draft, final | Its file |
 | Epic | One capability a person can see working by itself | To refine, ready, in progress, done, dropped | BMad's ticket files |
 | Story | One piece of an epic that a person can check in one sitting | To refine, ready, in progress, built, done, blocked, dropped | BMad's ticket files |
-| Persona | A BMad role, such as John or Winston. One persona is responsible for each document | | BMad's skills |
+| Persona | A BMad role, such as John or Winston. One persona is responsible for each document. [ASSUMPTION] Mary, the analyst, is responsible for documents that BMad gives to nobody, such as research and brainstorms | | BMad's skills |
 | Conversation | A chat with one persona about one document, epic, story or the project | Open, closed | Claude's or Codex's own history. The app keeps what it is about |
 | Skill run | One use of a BMad skill inside a conversation, with its time and tokens | Running, ended, unknown | The app |
 | Change mark | A note that a document or story may be out of date, and why | Open, settled | The app, in the project folder |
@@ -107,7 +122,8 @@ erDiagram
     direction LR
     PROJECT ||--|{ STAGE : "goes through"
     STAGE ||--o{ DOCUMENT : produces
-    STAGE ||--o{ EPIC : contains
+    PROJECT ||--o{ EPIC : contains
+    EPIC ||--|{ STAGE : "goes through"
     EPIC ||--o{ STORY : "splits into"
     PERSONA ||--o{ DOCUMENT : "is responsible for"
     DOCUMENT ||--o{ CONVERSATION : "is discussed in"
@@ -126,8 +142,8 @@ erDiagram
 
 | Outside system | What crosses | Who owns the other side |
 |---|---|---|
-| BMad | Its skills, stages, work items and next step. The app reads them and starts skills | The BMad project |
-| Claude Code and Codex | The app starts a conversation and gets back what ran, the time and the tokens | Anthropic and OpenAI. The person owns the account |
+| BMad | Its skills and their phases, work items and next step. The app reads them and starts skills | The BMad project |
+| Claude Code and Codex | The app runs the person's installed, unmodified program in a window of the app, and gets back what ran, the time and the tokens | Anthropic and OpenAI. The person owns the account |
 | Git | Every change to a document. GitHub is optional | The person |
 
 ```mermaid
@@ -155,9 +171,11 @@ flowchart LR
 | 4 | Works through every phase this way, from brainstorming to code, and can switch to another role. Each document shows what fed it, what it fed and whether a person approved it | E01, E02, E10 |
 | 5 | Edits or comments in a document. The persona rereads it and reacts | E06 |
 | 6 | Changes something upstream. The app marks what is affected and shows a plan, and rewrites nothing before approval. An approved change that turns out wrong can be taken back | E04, E08, E09 |
-| 7 | Starts a build. Agents stop after each story until the pattern is set, then run the rest of the epic. Every epic shows its spec, its agent and its test results | E05, E07 |
+| 7 | Starts a build. Agents stop after each story until the pattern is set, then run the rest of the epic. Every epic shows its spec, its agent and its test results | E02, E05, E07 |
 | 8 | Checks the results against the epic's "Done when" list, tries the result and confirms that the epic is finished | E03 |
 | 9 | Brings the team. Each person works on a different part and sees the whole project | E11 |
+
+The first release covers steps 1 to 4 without approval, the marks in step 6, building story by story and the overview in step 7, and step 8. The rest comes later, as listed under Scope.
 
 The journeys of a newcomer (E12, E13) and of a teammate (E11) are written when those epics come up.
 
@@ -175,11 +193,11 @@ The journeys of a newcomer (E12, E13) and of a teammate (E11) are written when t
 
 ## Epic map
 
-The 13 epics and the first release are Ilya's choice. [ASSUMPTION: every **Check** line is John's proposal, to be confirmed by name for E01 to E05, and in each later epic's own PRD for E06 to E13.]
+The 13 epics and the first release are Ilya's choice. The **Check** lines of E01 to E05 are confirmed. [ASSUMPTION: the **Check** lines of E06 to E13 are proposals, settled in each epic's own PRD.]
 
 E01 to E05 are the first release, in build order. E06 to E13 follow the conditions under Scope, not their numbers.
 
-[ASSUMPTION] **First epic: E01 Project map,** after a short test (a spike) of E02 in Ilya's own Claude and Codex on the Mac. Running real personas there is the riskiest part, and the map alone is close to boards that already exist.
+**First epic: E01 Project map,** after a short test (a spike) of E02 in Ilya's own Claude and Codex on the Mac. Running real personas there is the riskiest part, and the map alone is close to boards that already exist.
 
 ### E01: Project map
 
@@ -195,15 +213,17 @@ Saved for this epic:
 
 ### E02: Persona conversations
 
-- **Owns** CAP-2. Opens the right persona in the person's own Claude or Codex, with the documents loaded. The person changes a document by talking to it.
-- **Check:** One click on the next step opens the right persona, and the app shows which BMad skill ran or that it cannot tell.
+- **Owns** CAP-2. Opens the right persona in the person's own Claude or Codex, with the documents loaded. The person changes a document, or builds a story with the developer persona, by talking to it.
+- **Check:** One click on the next step opens the right persona, and the app names the BMad skill that ran. [ASSUMPTION] In Codex it may say that it cannot tell, if the spike shows that it cannot be known.
 - **Moves** OKR-1, OKR-2. **Needs** E01.
 
 Saved for this epic:
 
+- The app sets BMad up in a new project, so that nobody does it by hand.
 - Switching to another role.
 - Conversations about the project, an epic or a story.
 - Time and tokens for each skill run.
+- Keeping each change in git, and holding other roles to suggestions.
 
 ### E03: Epic sign-off
 
@@ -220,7 +240,12 @@ Saved for this epic:
 
 - **Owns** CAP-4. Marks every document and story that a change may affect, and says why.
 - **Check:** Ilya rewords one requirement, inside or outside the app. Everything it may affect is marked, and nothing else changes.
-- **Moves** OKR-1. **Needs** E01.
+- [ASSUMPTION] **Also in this epic:** a person settles a mark as "still fine" or "needs work", and an edit made by hand reaches the responsible persona when its conversation next opens.
+- **Moves** OKR-1. **Needs** E01, E02.
+
+Saved for this epic:
+
+- Counting the marks that turn out to be wrong, because false marks teach people to ignore them.
 
 ### E05: Epic overview
 
@@ -246,7 +271,7 @@ Saved for this epic:
 
 ### E08: Repair plan
 
-- **Owns** CAP-4. Turns change marks into a plan that a person approves and walks through, one document at a time.
+- **Owns** CAP-4. Turns change marks into a repair plan that a person approves before anything changes.
 - **Check:** After one change, Ilya approves a plan and every affected document is brought in line.
 - **Moves** OKR-1. **Needs** E02, E04.
 
@@ -254,7 +279,7 @@ Saved for this epic:
 
 - **Owns** CAP-4. Brings back an earlier version of a document.
 - **Check:** Ilya takes back an approved change, and the document reads as it did before.
-- **Moves** OKR-1. **Needs** E01.
+- **Moves** OKR-1. **Needs** E02.
 
 ### E10: Approval
 
@@ -285,4 +310,30 @@ Saved for this epic:
 - **Moves** none yet. **Needs** E01, E02.
 
 ## Deferred decisions and risks
-<!-- open -->
+
+**Deliberately not decided here**
+
+| ID | Question | Who settles it | Needed by |
+|---|---|---|---|
+| OQ-1 | Which BMad versions does the app support? | The architecture | Before E01 is built |
+| OQ-2 | May a person talk to another persona while a story is being built? | E02 | When E02 is detailed |
+| OQ-3 | Is a repair approved one document at a time, or as a whole plan? | E08 | When E08 is detailed |
+| OQ-4 | How does a second person join, and do they need a GitHub account? | E11 | When a second person joins |
+| OQ-5 | What does a newcomer go through first, and what does the map show for code without BMad documents? | E12, E13 | When someone else wants to try it |
+| OQ-6 | What is the product called? BMad's trademark policy does not allow "BMad" in the name | Ilya | Before the first public release |
+| OQ-7 | Which open-source licence does it get? | Ilya | Before the first public release |
+| OQ-8 | Do Anthropic's and OpenAI's terms allow others to use an app that runs their tools? | Ilya, with the architecture | Before anyone else uses it |
+| OQ-9 | Can the app run a real persona in Claude and in Codex on the person's own plan, and name the skill that ran? If it fails in Claude, the plan stops there and is rethought | The spike, decided by Ilya | Before E01 is built |
+| OQ-10 | Before epics exist, does the app work out the next step from BMad's routing files, or ask BMad in a conversation? BMad's ticket script covers tickets only | The architecture | Before E01 is built |
+| OQ-11 | Does a final document count as approved by a person, and where is an approval kept? | E10 | When E10 is detailed |
+
+**Risks to the whole**
+
+| Risk | What is being done |
+|---|---|
+| Real personas have never run in the app's window on a Mac with a real plan | A spike before E01 |
+| Codex could not prove which BMad skill ran in an earlier test with a scripted model, and that proof matters most | The spike tests it again. INV-8 makes the app say when it cannot tell |
+| BMad changes fast: six releases in 23 days | The architecture decides which versions to support (OQ-1) |
+| Others may already do this. SignalsAI describes updating documents after a changed decision, and nobody here has tried it | Try it before E04 is detailed |
+| Only one person wants this so far, and that person is also the judge | Accepted. Nothing is built for newcomers until someone asks. Why others dropped BMad is also a belief and not measured |
+| The app is built inside itself, so one bad build can stop the work | Repairs from outside are allowed and written down, and git keeps every version |
