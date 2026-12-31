@@ -53,7 +53,7 @@ sources:
 
 - **BMad steps skipped**, counted at sign-off against the steps BMad expects for the epic. An unknown skill run counts as unknown, not as done. Keeps OKR-2 honest, because reminders also drop when nobody checks.
 - **Epics reopened after sign-off.** Keeps OKR-1 honest, because an epic can be called finished too early.
-- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves. E01 and E02, built outside the app, are the baseline.
+- **Time and tokens per epic.** Keeps OKR-1 honest, because staying in the app can cost more than it saves. E01 and E02, built outside the app, are the baseline. [ASSUMPTION: the baseline is a proposal.]
 
 [ASSUMPTION] **When an epic fails:** if Ilya goes back to plain Claude or Codex during one of the three epics, the next epic counts in its place.
 
@@ -151,7 +151,7 @@ flowchart LR
     P([Person]) <-->|reads, edits, approves| A[The app]
     A -->|starts a persona with a BMad skill| C[Claude Code or Codex]
     C -->|which skill ran, time, tokens| A
-    B[BMad: skills, templates, ticket script] -->|stages, work items, next step| A
+    B[BMad: skills, templates, ticket script] -->|skill phases, work items, next step| A
     C -->|follows| B
     C -->|writes documents and code| F[(Project folder in git)]
     F <-->|documents, marks, history| A
@@ -323,7 +323,7 @@ Saved for this epic:
 | OQ-6 | What is the product called? BMad's trademark policy does not allow "BMad" in the name | Ilya | Before the first public release |
 | OQ-7 | Which open-source licence does it get? | Ilya | Before the first public release |
 | OQ-8 | Do Anthropic's and OpenAI's terms allow others to use an app that runs their tools? | Ilya, with the architecture | Before anyone else uses it |
-| OQ-9 | Can the app run a real persona in Claude and in Codex on the person's own plan, and name the skill that ran? If it fails in Claude, the plan stops there and is rethought | The spike, decided by Ilya | Before E01 is built |
+| OQ-9 | Can the app run a real persona in Claude and in Codex on the person's own plan, and name the skill that ran? [ASSUMPTION] If it fails in Claude, the plan stops there and is rethought | The spike, decided by Ilya | Before E01 is built |
 | OQ-10 | Before epics exist, does the app work out the next step from BMad's routing files, or ask BMad in a conversation? BMad's ticket script covers tickets only | The architecture | Before E01 is built |
 | OQ-11 | Does a final document count as approved by a person, and where is an approval kept? | E10 | When E10 is detailed |
 
